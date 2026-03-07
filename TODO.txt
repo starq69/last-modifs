@@ -1,0 +1,49 @@
+## as-is
+/path/to/rust/ > ./taret/debug/last-modifs .
+2026-03-07 10:11 ./TODO.txt
+2026-03-06 01:00 ./Cargo.lock
+2026-03-06 00:56 ./Cargo.toml
+2026-03-06 00:55 ./.gitignore
+
+## to-be
+- always expand Path argument
+- separate fields:
+
+2026-03-07 10:11 	TODO.txt	/path/to/rust/
+2026-03-06 01:00 	Cargo.lock	/path/to/rust/
+2026-03-06 00:56 	Cargo.toml	/path/to/rust/
+2026-03-06 00:55 	.gitignore	/path/to/rust/
+
+## Include/Exclude Path
+if (hidden) file .last-modifs.on exist on Path, include Path on scan (exclude otherwise)
+
+## start Path
+### recursive scan from Path argument
+
+scan_list <- argument (a single path) ==> all files in path
+
+parents <- subdirectories of path
+
+recursive scan of parents
+
+
+## data collect
+
+### as-is
+
+  filename = /home/user/data/path/to/file.ext
+
+## to-be
+
+  filename = file.ext
+  path     = /home/user/data/path/to/
+
+collect data as <filename, path, timestamp>
+
+sort by timestamp:
+	00:00 	foo.ext		/path/to/foo/
+	00:10	todo.txt	/path/to/photo/stuff/
+	00:12	todo.txt	/path/to/games/stuff/
+
+
+
